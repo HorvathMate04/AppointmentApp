@@ -1,6 +1,11 @@
 namespace AppointmentApp.Models;
 
-public class Person
+public abstract class Person
 {
-    
+    public String Name { get; set; }
+
+    protected Person(String name)
+    {
+        this.Name = name;
+    }
 }
