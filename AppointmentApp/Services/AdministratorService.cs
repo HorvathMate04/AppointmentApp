@@ -1,6 +1,38 @@
+using AppointmentApp.Models;
+
 namespace AppointmentApp.Services;
 
-public class AdministratorService
+public class AdministratorService: Service
 {
+    public  AdministratorService(String clientName): base(clientName) { }
+
+    public void AddProfession()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ModifyProfession()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddPsychologist()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ModifyPsychologist()
+    {
+        throw new NotImplementedException();
+    }
+
+    public String GetUsageAboutPsychologist()
+    {
+        throw new NotImplementedException();
+    }
     
+    public String GetMostWantedProfession()
+    {
+        throw new NotImplementedException();
+    }
 }
