@@ -17,4 +17,11 @@ public class Queue
         StartDate = startDate;
         EndDate = endDate;
     }
+
+    public override string ToString()
+    {
+        return $"{StartDate:yyyy-MM-dd HH:mm} - {EndDate:yyyy-MM-dd HH:mm} | " +
+               $"Profession: {Profession.Name} | Psychologist: {Psychologist.Name} | " +
+               $"Client: {Client?.Name ?? "None"}";
+    }
 }

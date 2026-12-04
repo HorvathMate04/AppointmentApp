@@ -10,4 +10,9 @@ public class Profession
     {
         Active = !Active;
     }
+
+    public override string ToString()
+    {
+        return $"{Name} | Description: {Description} | Status: {(Active ? "Active" : "Inactive")}";
+    }
 }

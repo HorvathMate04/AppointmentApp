@@ -23,4 +23,12 @@ public class Appointment: Queue
         if (Client != null) throw new ArgumentException("Appointment already have a client.");
         Client = client;
     }
+
+    public override string ToString()
+    {
+        string statusText = Status == AppointmentApp.Enums.Status.NoShow ? "No show" : Status.ToString();
+
+        return $"{base.ToString()} | {(Online ? "Online" : "In person")} | " +
+               $"Duration: {Duration.TotalMinutes:0.##} min | Price: {Price} | Status: {statusText}";
+    }
 }

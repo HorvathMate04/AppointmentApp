@@ -43,22 +43,22 @@ public abstract class Service
 
     public IReadOnlyList<Psychologist> ListPsychologists()
     {
-        throw new NotImplementedException();
+        return Storage.Psychologists;
     }
 
     public IReadOnlyList<Profession> ListProfessions()
     {
-        throw new NotImplementedException();
+        return Storage.Professions;
     }
 
-    public IReadOnlyList<Queue> ListQueues()
+    public virtual IReadOnlyList<Queue> ListQueues()
     {
-        throw new NotImplementedException();
+        return Storage.Queues;
     }
     
-    public IReadOnlyList<Appointment> ListAppointments()
+    public virtual IReadOnlyList<Appointment> ListAppointments()
     {
-        throw new NotImplementedException();
+        return Storage.Appointments;
     }
     
     public void AutoBook()

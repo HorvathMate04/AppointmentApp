@@ -50,4 +50,12 @@ public class Psychologist : Person
 
         _professions.RemoveAt(index);
     }
+
+    public override string ToString()
+    {
+        string professionNames = string.Join(", ", _professions.Select(profession => profession.Name));
+
+        return $"{Name} | Phone: {PhoneNumber} | Email: {EmailAddress} | " +
+               $"Status: {(Active ? "Active" : "Inactive")} | Professions: {professionNames}";
+    }
 }
