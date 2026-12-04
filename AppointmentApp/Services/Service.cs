@@ -1,3 +1,4 @@
+using AppointmentApp.Data;
 using AppointmentApp.Models;
 
 namespace AppointmentApp.Services;
@@ -5,15 +6,39 @@ namespace AppointmentApp.Services;
 public abstract class Service
 {
     protected Person CurrentUser { get; }
+    protected Storage Storage;
 
-    public Service(String clientName)
+    public Service(String userName, int role, Storage storage)
     {
-        throw new NotImplementedException();
+        Storage = storage;
+        CurrentUser = FindUser(userName, role) ?? throw new KeyNotFoundException("User not found in the selected role!");
+        Console.Write(CurrentUser.Name);
     }
 
-    private Person FindUser()
+    private Person? FindUser(string userName, int role)
     {
-        throw new NotImplementedException();
+        switch (role)
+        {
+            case 1:
+            {
+                Client? client = Storage.Clients.FirstOrDefault(c => c.Name == userName);
+
+                if (client == null)
+                {
+                    client = new Client(userName);
+                    Storage.Clients.Add(client);
+                    Storage.SaveData();
+                }
+                return client;
+            }
+
+            case 2:
+                return Storage.Psychologists.FirstOrDefault(p => p.Name == userName);
+            case 3:
+                return Storage.Administrators.FirstOrDefault(a => a.Name == userName);
+            default:
+                return null;
+        }
     }
 
     public IReadOnlyList<Psychologist> ListPsychologists()

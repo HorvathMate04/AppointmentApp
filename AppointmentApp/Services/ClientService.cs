@@ -1,8 +1,10 @@
+using AppointmentApp.Data;
+
 namespace AppointmentApp.Services;
 
 public class ClientService: Service
 {
-    public ClientService(String clientName): base(clientName) { }
+    public ClientService(String clientName, Storage storage): base(clientName, 1, storage) { }
     
     public void AddQueue()
     {

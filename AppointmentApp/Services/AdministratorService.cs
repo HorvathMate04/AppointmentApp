@@ -1,10 +1,11 @@
 using AppointmentApp.Models;
+using AppointmentApp.Data;
 
 namespace AppointmentApp.Services;
 
 public class AdministratorService: Service
 {
-    public  AdministratorService(String clientName): base(clientName) { }
+    public  AdministratorService(String clientName, Storage storage): base(clientName, 3, storage) { }
 
     public void AddProfession()
     {

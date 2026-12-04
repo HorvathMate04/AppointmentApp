@@ -2,13 +2,13 @@ namespace AppointmentApp.Models;
 
 public class Queue
 {
-    public Client Client { get; protected set;  }
+    public Client? Client { get; protected set; }
     public Psychologist Psychologist { get; }
     public Profession Profession { get; }
     public DateTime StartDate { get; }
     public DateTime EndDate { get; }
 
-    public Queue(Client client, Psychologist psychologist, Profession profession, DateTime startDate, DateTime endDate)
+    public Queue(Client? client, Psychologist psychologist, Profession profession, DateTime startDate, DateTime endDate)
     {
         Client = client;
         Psychologist = psychologist;
