@@ -1,11 +1,12 @@
 using AppointmentApp.Enums;
 using AppointmentApp.Models;
+using AppointmentApp.Data;
 
 namespace AppointmentApp.Services;
 
 public class PsychologistService: Service
 {
-        public PsychologistService(String clientName) : base(clientName) { }
+        public PsychologistService(String clientName, Storage storage) : base(clientName, 2, storage) { }
 
         public void AddAppointment(Appointment appointment)
         {
