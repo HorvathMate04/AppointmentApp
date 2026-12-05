@@ -15,6 +15,11 @@ public class PsychologistService : Service
             .ToList();
     }
 
+    public override IReadOnlyList<Booking> ListBookings()
+    {
+        return Storage.Bookings.Where(booking => booking.Appointment.Psychologist == CurrentUser).ToList();
+    }
+
     public override IReadOnlyList<Queue> ListQueues()
     {
         return Storage.Queues
@@ -30,15 +35,15 @@ public class PsychologistService : Service
             .ToList();
     }
 
-    public void AddAppointment(Profession profession, DateTime startDate, DateTime endDate, bool online, int price)
+    public string AddAppointment(Profession profession, DateTime startDate, DateTime endDate, bool online, int price)
     {
         Psychologist psychologist = (Psychologist)CurrentUser;
         if (!psychologist.Active)
             throw new InvalidOperationException("Inactive psychologists cannot add appointments.");
         if (!ListAvailableProfessions().Contains(profession))
             throw new ArgumentException("Select one of your active professions.");
-        if (startDate <= DateTime.Now)
-            throw new ArgumentException("The appointment must start in the future.");
+        if (startDate < DateTime.Now)
+            throw new ArgumentException("The appointment cannot start in the past.");
         if (endDate <= startDate)
             throw new ArgumentException("The end date must be after the start date.");
         if (price < 0)
@@ -46,49 +51,42 @@ public class PsychologistService : Service
 
         CheckOverlap(startDate, endDate);
 
-        Appointment appointment = new Appointment(null, psychologist, profession,
+        Appointment appointment = new Appointment(psychologist, profession,
             startDate, endDate, online, price, Status.Active);
         Storage.Appointments.Add(appointment);
+        string messages = AutoBook();
         Storage.SaveData();
+        return messages;
     }
 
-    public void SetAppointmentStatus(Appointment appointment, Status status)
+    public string SetAppointmentStatus(Appointment appointment, Status status)
     {
         CheckAppointmentOwner(appointment);
-        if (status != Status.Active && status != Status.Inactive && status != Status.Cancelled)
-            throw new ArgumentException("Choose Active, Inactive or Cancelled, or close the appointment with an outcome.");
+        if (status != Status.Active && status != Status.Inactive)
+            throw new ArgumentException("Choose Active or Inactive for a time slot.");
         if (appointment.Status == status)
-            return;
-
-        CheckAppointmentOpen(appointment);
+            return "";
         if (status == Status.Active)
         {
             if (appointment.StartDate <= DateTime.Now)
-                throw new InvalidOperationException("Past or ongoing appointments cannot be reactivated.");
-            if (!appointment.Psychologist.Active || !ListAvailableProfessions().Contains(appointment.Profession))
-                throw new InvalidOperationException("The psychologist and the assigned profession must be active.");
+                throw new InvalidOperationException("Past or ongoing time slots cannot be reactivated.");
+            if (!appointment.Psychologist.Active || !appointment.Profession.Active)
+                throw new InvalidOperationException("The psychologist and profession must be active.");
             CheckOverlap(appointment.StartDate, appointment.EndDate, appointment);
         }
-        if (status == Status.Inactive && appointment.Client != null)
-            throw new InvalidOperationException("A booked appointment cannot be made inactive. Cancel it instead.");
-
         appointment.Status = status;
+        string messages = status == Status.Active ? AutoBook() : "";
         Storage.SaveData();
+        return messages;
     }
 
     public void CloseAppointment(Appointment appointment, Status status)
     {
         CheckAppointmentOwner(appointment);
-        if (status != Status.Completed && status != Status.NoShow)
-            throw new ArgumentException("A closing outcome must be Completed or No show.");
-
-        CheckAppointmentOpen(appointment);
-        if (appointment.Client == null)
-            throw new InvalidOperationException("Only appointments with a client can be closed.");
-        if (appointment.EndDate > DateTime.Now)
-            throw new InvalidOperationException("Wait until the appointment has ended before closing it.");
-
-        appointment.Status = status;
+        Booking? booking = Storage.Bookings.FirstOrDefault(item => item.Appointment == appointment && item.Status == Status.Active);
+        if (booking == null)
+            throw new InvalidOperationException("This time slot has no confirmed booking to close.");
+        booking.Close(status);
         Storage.SaveData();
     }
 
@@ -98,18 +96,11 @@ public class PsychologistService : Service
             throw new ArgumentException("Select one of your own appointments.");
     }
 
-    private void CheckAppointmentOpen(Appointment appointment)
-    {
-        if (appointment.Status == Status.Completed || appointment.Status == Status.NoShow
-            || appointment.Status == Status.Cancelled)
-            throw new InvalidOperationException("This appointment is already closed or cancelled.");
-    }
-
     private void CheckOverlap(DateTime startDate, DateTime endDate, Appointment? currentAppointment = null)
     {
         if (Storage.Appointments.Any(appointment => appointment != currentAppointment
             && appointment.Psychologist == CurrentUser
-            && (appointment.Status == Status.Active || appointment.Status == Status.Inactive)
+            && appointment.Status == Status.Active
             && startDate < appointment.EndDate && endDate > appointment.StartDate))
             throw new InvalidOperationException("This time overlaps another appointment in your schedule.");
     }

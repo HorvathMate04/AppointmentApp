@@ -1,239 +1,305 @@
 {
   "administrators": [
     {
-      "id": 1,
       "name": "Admin"
     }
   ],
-  "clients": [
+  "specializations": [
     {
-      "id": 1,
-      "name": "George"
-    },
-    {
-      "id": 2,
-      "name": "Ben"
-    },
-    {
-      "id": 3,
-      "name": "Anna Smith"
-    },
-    {
-      "id": 4,
-      "name": "Peter Brown"
-    },
-    {
-      "id": 5,
-      "name": "Esther Taylor"
-    }
-  ],
-  "professions": [
-    {
-      "id": 1,
+      "specId": "SPEC1",
       "name": "Stress Management",
       "description": "Support with workplace and everyday stress.",
       "active": true
     },
     {
-      "id": 2,
+      "specId": "SPEC2",
       "name": "Relationship Counseling",
       "description": "Support with communication and relationship difficulties.",
       "active": true
     },
     {
-      "id": 3,
+      "specId": "SPEC3",
       "name": "Child Psychology",
       "description": "Support with emotional and adjustment difficulties in children.",
       "active": true
     },
     {
-      "id": 4,
+      "specId": "SPEC4",
       "name": "Sports Psychology",
       "description": "Mental preparation for athletes; currently unavailable.",
       "active": false
     },
     {
-      "id": 5,
+      "specId": "SPEC5",
       "name": "Teszt adat",
-      "description": "megv\u00E1ltozott",
+      "description": "megváltozott",
       "active": true
     }
   ],
   "psychologists": [
     {
-      "id": 1,
+      "psychologistId": "PSY1",
       "name": "Eva Smith",
-      "phoneNumber": "\u002B36 30 000 0001",
-      "emailAddress": "eva@example.com",
+      "email": "eva@example.com",
+      "phone": "+36 30 000 0001",
       "active": true,
-      "professionIds": [
-        1,
-        2
+      "specializationIds": [
+        "SPEC1",
+        "SPEC2"
       ]
     },
     {
-      "id": 2,
+      "psychologistId": "PSY2",
       "name": "Daniel Miller",
-      "phoneNumber": "\u002B36 30 000 0002",
-      "emailAddress": "daniel@example.com",
+      "email": "daniel@example.com",
+      "phone": "+36 30 000 0002",
       "active": true,
-      "professionIds": [
-        1,
-        3
+      "specializationIds": [
+        "SPEC1",
+        "SPEC3"
       ]
     },
     {
-      "id": 3,
+      "psychologistId": "PSY3",
       "name": "Julia Wilson",
-      "phoneNumber": "\u002B36 30 000 0003",
-      "emailAddress": "julia@example.com",
+      "email": "julia@example.com",
+      "phone": "+36 30 000 0003",
       "active": false,
-      "professionIds": [
-        2,
-        4
+      "specializationIds": [
+        "SPEC2",
+        "SPEC4"
       ]
     },
     {
-      "id": 4,
+      "psychologistId": "PSY4",
       "name": "Teszt Elek",
-      "phoneNumber": "345467",
-      "emailAddress": "asd@asd.com",
+      "email": "asd@asd.com",
+      "phone": "345467",
       "active": true,
-      "professionIds": [
-        1
+      "specializationIds": [
+        "SPEC1"
       ]
     }
   ],
-  "queues": [
+  "clients": [
     {
-      "clientId": 1,
-      "psychologistId": 1,
-      "professionId": 1,
-      "startDate": "2026-12-07T08:00:00",
-      "endDate": "2026-12-07T12:00:00"
+      "clientId": "CLI1",
+      "name": "George"
     },
     {
-      "clientId": 3,
-      "psychologistId": 1,
-      "professionId": 2,
-      "startDate": "2026-12-08T12:00:00",
-      "endDate": "2026-12-08T18:00:00"
+      "clientId": "CLI2",
+      "name": "Ben"
     },
     {
-      "clientId": 4,
-      "psychologistId": 2,
-      "professionId": 3,
-      "startDate": "2026-12-09T08:00:00",
-      "endDate": "2026-12-09T16:00:00"
+      "clientId": "CLI3",
+      "name": "Anna Smith"
     },
     {
-      "clientId": 5,
-      "psychologistId": 2,
-      "professionId": 1,
-      "startDate": "2026-12-10T09:00:00",
-      "endDate": "2026-12-10T17:00:00"
+      "clientId": "CLI4",
+      "name": "Peter Brown"
+    },
+    {
+      "clientId": "CLI5",
+      "name": "Esther Taylor"
+    },
+    {
+      "clientId": "CLI6",
+      "name": "Béla"
     }
   ],
-  "appointments": [
+  "timeSlots": [
     {
-      "clientId": null,
-      "psychologistId": 1,
-      "professionId": 1,
-      "startDate": "2026-12-07T09:00:00",
-      "endDate": "2026-12-07T09:50:00",
-      "online": true,
+      "slotId": "SLOT1",
+      "psychologistId": "PSY1",
+      "specializationId": "SPEC1",
+      "startTime": "2026-12-07T09:00:00",
+      "durationMinutes": 50,
+      "type": "online",
       "price": 15000,
-      "status": "Active"
+      "active": true
     },
     {
-      "clientId": 2,
-      "psychologistId": 1,
-      "professionId": 2,
-      "startDate": "2026-12-07T11:00:00",
-      "endDate": "2026-12-07T12:30:00",
-      "online": false,
+      "slotId": "SLOT2",
+      "psychologistId": "PSY1",
+      "specializationId": "SPEC2",
+      "startTime": "2026-12-07T11:00:00",
+      "durationMinutes": 90,
+      "type": "personal",
       "price": 24000,
-      "status": "Active"
+      "active": true
     },
     {
-      "clientId": null,
-      "psychologistId": 1,
-      "professionId": 2,
-      "startDate": "2026-12-08T14:00:00",
-      "endDate": "2026-12-08T15:00:00",
-      "online": false,
+      "slotId": "SLOT3",
+      "psychologistId": "PSY1",
+      "specializationId": "SPEC2",
+      "startTime": "2026-12-08T14:00:00",
+      "durationMinutes": 60,
+      "type": "personal",
       "price": 18000,
-      "status": "Active"
+      "active": true
     },
     {
-      "clientId": null,
-      "psychologistId": 2,
-      "professionId": 3,
-      "startDate": "2026-12-09T10:00:00",
-      "endDate": "2026-12-09T10:45:00",
-      "online": false,
+      "slotId": "SLOT4",
+      "psychologistId": "PSY2",
+      "specializationId": "SPEC3",
+      "startTime": "2026-12-09T10:00:00",
+      "durationMinutes": 45,
+      "type": "personal",
       "price": 16000,
-      "status": "Active"
+      "active": true
     },
     {
-      "clientId": 5,
-      "psychologistId": 2,
-      "professionId": 1,
-      "startDate": "2026-12-02T13:00:00",
-      "endDate": "2026-12-02T13:50:00",
-      "online": true,
+      "slotId": "SLOT5",
+      "psychologistId": "PSY2",
+      "specializationId": "SPEC1",
+      "startTime": "2026-12-02T13:00:00",
+      "durationMinutes": 50,
+      "type": "online",
       "price": 14000,
-      "status": "Completed"
+      "active": true
     },
     {
-      "clientId": 1,
-      "psychologistId": 1,
-      "professionId": 1,
-      "startDate": "2026-12-03T09:00:00",
-      "endDate": "2026-12-03T09:50:00",
-      "online": true,
+      "slotId": "SLOT6",
+      "psychologistId": "PSY1",
+      "specializationId": "SPEC1",
+      "startTime": "2026-12-03T09:00:00",
+      "durationMinutes": 50,
+      "type": "online",
       "price": 15000,
-      "status": "NoShow"
+      "active": true
     },
     {
-      "clientId": null,
-      "psychologistId": 2,
-      "professionId": 1,
-      "startDate": "2026-12-11T14:00:00",
-      "endDate": "2026-12-11T15:00:00",
-      "online": true,
+      "slotId": "SLOT7",
+      "psychologistId": "PSY2",
+      "specializationId": "SPEC1",
+      "startTime": "2026-12-11T14:00:00",
+      "durationMinutes": 60,
+      "type": "online",
       "price": 14000,
-      "status": "Cancelled"
+      "active": false
     },
     {
-      "clientId": null,
-      "psychologistId": 3,
-      "professionId": 4,
-      "startDate": "2026-12-14T10:00:00",
-      "endDate": "2026-12-14T11:00:00",
-      "online": false,
+      "slotId": "SLOT8",
+      "psychologistId": "PSY3",
+      "specializationId": "SPEC4",
+      "startTime": "2026-12-14T10:00:00",
+      "durationMinutes": 60,
+      "type": "personal",
       "price": 17000,
-      "status": "Inactive"
+      "active": false
     },
     {
-      "clientId": null,
-      "psychologistId": 4,
-      "professionId": 1,
-      "startDate": "2026-12-05T16:00:00",
-      "endDate": "2026-12-05T17:30:00",
-      "online": false,
+      "slotId": "SLOT9",
+      "psychologistId": "PSY4",
+      "specializationId": "SPEC1",
+      "startTime": "2026-12-05T16:00:00",
+      "durationMinutes": 90,
+      "type": "personal",
       "price": 35000,
-      "status": "Cancelled"
+      "active": false
     },
     {
-      "clientId": null,
-      "psychologistId": 4,
-      "professionId": 1,
-      "startDate": "2026-12-06T17:00:00",
-      "endDate": "2026-12-06T18:00:00",
-      "online": true,
+      "slotId": "SLOT10",
+      "psychologistId": "PSY4",
+      "specializationId": "SPEC1",
+      "startTime": "2026-12-06T17:00:00",
+      "durationMinutes": 60,
+      "type": "online",
       "price": 12000,
-      "status": "Active"
+      "active": true
+    }
+  ],
+  "bookings": [
+    {
+      "bookingId": "BOOK1",
+      "slotId": "SLOT2",
+      "clientId": "CLI2",
+      "bookedAt": "2026-11-23T11:00:00",
+      "status": "confirmed"
+    },
+    {
+      "bookingId": "BOOK2",
+      "slotId": "SLOT5",
+      "clientId": "CLI5",
+      "bookedAt": "2026-11-18T13:00:00",
+      "status": "completed"
+    },
+    {
+      "bookingId": "BOOK3",
+      "slotId": "SLOT6",
+      "clientId": "CLI1",
+      "bookedAt": "2026-11-19T09:00:00",
+      "status": "no_show"
+    },
+    {
+      "bookingId": "BOOK4",
+      "slotId": "SLOT10",
+      "clientId": "CLI6",
+      "bookedAt": "2026-12-04T19:42:54.6862663+01:00",
+      "status": "cancelled"
+    },
+    {
+      "bookingId": "BOOK5",
+      "slotId": "SLOT1",
+      "clientId": "CLI1",
+      "bookedAt": "2026-12-04T19:43:04.435809+01:00",
+      "status": "confirmed"
+    },
+    {
+      "bookingId": "BOOK6",
+      "slotId": "SLOT3",
+      "clientId": "CLI3",
+      "bookedAt": "2026-12-04T19:43:04.4361433+01:00",
+      "status": "confirmed"
+    },
+    {
+      "bookingId": "BOOK7",
+      "slotId": "SLOT4",
+      "clientId": "CLI4",
+      "bookedAt": "2026-12-04T19:43:04.4361832+01:00",
+      "status": "confirmed"
+    }
+  ],
+  "waitingList": [
+    {
+      "waitId": "WAIT1",
+      "clientId": "CLI1",
+      "psychologistId": "PSY1",
+      "specializationId": "SPEC1",
+      "preferredStartDate": "2026-12-07",
+      "preferredEndDate": "2026-12-07",
+      "createdAt": "2026-11-07T08:01:00",
+      "status": "fulfilled"
+    },
+    {
+      "waitId": "WAIT2",
+      "clientId": "CLI3",
+      "psychologistId": "PSY1",
+      "specializationId": "SPEC2",
+      "preferredStartDate": "2026-12-08",
+      "preferredEndDate": "2026-12-08",
+      "createdAt": "2026-11-07T08:02:00",
+      "status": "fulfilled"
+    },
+    {
+      "waitId": "WAIT3",
+      "clientId": "CLI4",
+      "psychologistId": "PSY2",
+      "specializationId": "SPEC3",
+      "preferredStartDate": "2026-12-09",
+      "preferredEndDate": "2026-12-09",
+      "createdAt": "2026-11-07T08:03:00",
+      "status": "fulfilled"
+    },
+    {
+      "waitId": "WAIT4",
+      "clientId": "CLI5",
+      "psychologistId": "PSY2",
+      "specializationId": "SPEC1",
+      "preferredStartDate": "2026-12-10",
+      "preferredEndDate": "2026-12-10",
+      "createdAt": "2026-11-07T08:04:00",
+      "status": "active"
     }
   ]
 }
